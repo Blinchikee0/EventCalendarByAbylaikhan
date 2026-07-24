@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Календарь ИТ-событий · Актобе 2026–2027</title>
+<meta name="description" content="Календарь олимпиад, хакатонов и ИТ-конкурсов для школьников и специалистов из Актобе на 2026–2027 годы.">
+<link rel="preconnect" href="https://www.gstatic.com">
+<link rel="stylesheet" href="styles.css">
+<!-- Блокируем контент до ввода пароля (без «моргания» страницы) -->
+<script>try{ if (sessionStorage.getItem('ec_unlocked') !== '1') document.documentElement.classList.add('lock-on'); }catch(e){ document.documentElement.classList.add('lock-on'); }</script>
+</head>
+<body>
+
+<!-- ЭКРАН ВХОДА -->
+<div id="lockGate">
+  <div class="lock-card">
+    <div class="lock-badge">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+    </div>
+    <h2>Доступ к календарю</h2>
+    <p class="lock-sub">Введите пароль, чтобы войти на сайт</p>
+    <div class="lock-field">
+      <input type="password" id="lockInput" placeholder="Пароль" autocomplete="off" spellcheck="false">
+      <button id="lockBtn" onclick="tryUnlock()">Войти</button>
+    </div>
+    <p class="lock-error" id="lockError"></p>
+    <div class="lock-contact">
+      <span>Возникла ошибка? Свяжитесь со мной:</span>
+      <div class="lock-socials">
+        <a class="social-btn" href="https://www.tiktok.com/@blinchikee0" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.1 1.6 3.6 3.5 3.9v2.6c-1.3.1-2.5-.2-3.6-.9v6.1c0 3.4-2.6 5.8-5.8 5.8-2.9 0-5.4-2.1-5.4-5.1 0-3.2 2.6-5.3 6-4.9v2.7c-.4-.1-.9-.2-1.3-.2-1.4 0-2.5 1-2.5 2.4 0 1.5 1.1 2.5 2.6 2.5 1.6 0 2.7-1.1 2.7-3.1V3h3.3z"></path></svg>
+          TikTok <span class="handle">@blinchikee0</span>
+        </a>
+        <a class="social-btn" href="https://t.me/Abylaikk_Ok" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-4.9L18 6.2c.4-.3-.1-.5-.6-.2L6.9 12.5l-4.7-1.5c-1-.3-1-1 .2-1.5l18.4-7.1c.9-.3 1.6.2 1.1 1.9z"></path></svg>
+          Telegram <span class="handle">@Abylaikk_Ok</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Шапка -->
+  <div class="header">
+    <div class="header-title">
+      <h1>Календарь ИТ-событий</h1>
+      <p>Олимпиады, хакатоны и конкурсы · Актобе 2026–2027 <span id="storeBadge" class="store-badge">…</span></p>
+    </div>
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" placeholder="Поиск событий…" oninput="onSearch(this.value)">
+      </div>
+      <div class="view-toggle">
+        <button id="btnCal" class="active" onclick="setView('calendar')">Календарь</button>
+        <button id="btnAgenda" onclick="setView('agenda')">Список</button>
+      </div>
+      <button class="tool-btn" title="Загрузить события из документов" onclick="reseedEvents()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><polyline points="21 3 21 8 16 8"></polyline></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Легенда категорий / фильтры -->
+  <div class="legend" id="legend"></div>
+
+  <!-- Вид: Календарь -->
+  <div id="calendarView">
+    <div class="month-nav">
+      <button class="nav-btn" id="prevBtn" onclick="changeMonth(-1)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="nav-text" id="monthYear">…</div>
+      <button class="nav-btn" id="nextBtn" onclick="changeMonth(1)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      <button class="today-btn" onclick="goToday()">Сегодня</button>
+    </div>
+
+    <div class="calendar-wrap">
+      <div class="weekdays">
+        <div class="weekday">Пн</div><div class="weekday">Вт</div><div class="weekday">Ср</div>
+        <div class="weekday">Чт</div><div class="weekday">Пт</div>
+        <div class="weekday weekend">Сб</div><div class="weekday weekend">Вс</div>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+    </div>
+  </div>
+
+  <!-- Вид: Список (агенда) -->
+  <div id="agendaView" style="display:none">
+    <div class="agenda-wrap"><div class="agenda-list" id="agendaList"></div></div>
+  </div>
+
+  <footer class="foot">
+    Данные собраны из аналитических отчётов об олимпиадах и ИТ-конкурсах · нажмите на день, чтобы добавить своё событие
+    <span class="credit">Developed by Mendikhan Abylaikhan</span>
+  </footer>
+</div>
+
+<div id="modalContainer"></div>
+
+<!-- Firebase (compat SDK — работает и при открытии файла напрямую) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- Конфигурация и данные -->
+<script src="auth-config.js"></script>
+<script src="firebase-config.js"></script>
+<script src="seed-events.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

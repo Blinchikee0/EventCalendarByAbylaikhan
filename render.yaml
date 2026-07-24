@@ -1,0 +1,15 @@
+# Render Blueprint — статический сайт.
+# Подключите репозиторий на https://render.com → New → Blueprint,
+# Render сам прочитает этот файл и развернёт сайт.
+services:
+  - type: web
+    name: event-calendar
+    runtime: static
+    buildCommand: "echo No build step needed"
+    staticPublishPath: .
+    # Кэшируем ассеты, но не сам index.html (чтобы обновления подхватывались)
+    headers:
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+    pullRequestPreviewsEnabled: false
